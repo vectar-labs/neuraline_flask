@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {%block title %} People List{%endblock%} {%block content%}
+
+<h1>List of people</h1>
+{% if people | length == 0 %}
+
+<p>No list so far, go ahead and create one</p>
+
+{%else%}
+<ul>
+  {% for people in people %}
+  <li>
+    <div>
+      <p>Name : {{people.name}}</p>
+      <p>Age : {{people.age}}</p>
+      <p>Occupation : {{people.job}}</p>
+      <button onclick="deletePerson({{people.pid}})">Delete</button>
+    </div>
+  </li>
+  {% endfor%}
+</ul>
+{%endif%}
+
+<h2>New People</h2>
+<div>
+  <form action="{{url_for('index')}}" method="post">
+    <input type="text" name="name" id="" placeholder="Enter name .." />
+    <input type="number" name="age" id="" placeholder="Enter age .." />
+    <input type="text" name="job" id="" placeholder="Enter job title .." />
+    <button type="submit">Create list</button>
+  </form>
+</div>
+
+<script type="text/javascript">
+  function deletePerson(pid) {
+    fetch('{{url_for("delete", pid=0)}}'.replace("0", pid), {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (response.ok) {
+          window.location.reload();
+        } else {
+          console.error("Failed to delete item with pis", pid);
+        }
+      })
+      .catch((error) => {
+        console.error("Error during fetching", error);
+      });
+  }
+</script>
+{%endblock%}
